@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/quote.dart';
-import '../services/quote_service.dart';
+import '../services/quote_service_dio.dart';
 
 class QuotesListScreen extends StatefulWidget {
   const QuotesListScreen({Key? key}) : super(key: key);
@@ -11,6 +11,7 @@ class QuotesListScreen extends StatefulWidget {
 
 class _QuotesListScreenState extends State<QuotesListScreen> {
   late Future<List<Quote>> _futureQuotes;
+  final _quoteService = QuoteServiceDio();
 
   @override
   void initState() {
@@ -20,7 +21,7 @@ class _QuotesListScreenState extends State<QuotesListScreen> {
 
   void _loadQuotes() {
     setState(() {
-      _futureQuotes = QuoteService.fetchQuotes();
+      _futureQuotes = _quoteService.fetchQuotes();
     });
   }
 

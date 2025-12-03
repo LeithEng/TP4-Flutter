@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
-import '../models/quote.dart';
+import '../models/quote_http.dart';
 
 class QuoteService {
   static const String _randomAddress = 'https://zenquotes.io/api/random';

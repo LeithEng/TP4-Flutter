@@ -12,6 +12,9 @@
 .swiftpm/
 migrate_working_dir/
 
+# Documentation
+COMPARISON.md
+
 # IntelliJ related
 *.iml
 *.ipr
