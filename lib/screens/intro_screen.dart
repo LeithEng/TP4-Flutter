@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'quote_screen.dart';
+import 'quotes_list_screen.dart';
 
 class IntroScreen extends StatelessWidget {
   const IntroScreen({Key? key}) : super(key: key);
@@ -77,6 +78,7 @@ class IntroScreen extends StatelessWidget {
                     ),
                   ),
                   const Spacer(flex: 3),
+                  // Bouton pour une citation aléatoire
                   ElevatedButton(
                     onPressed: () {
                       Navigator.push(
@@ -104,7 +106,45 @@ class IntroScreen extends StatelessWidget {
                         Icon(Icons.auto_awesome, size: 24),
                         SizedBox(width: 8),
                         Text(
-                          'Voir la citation',
+                          'Citation aléatoire',
+                          style: TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  // Bouton pour plusieurs citations
+                  ElevatedButton(
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const QuotesListScreen(),
+                        ),
+                      );
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.deepPurple,
+                      foregroundColor: Colors.white,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 48,
+                        vertical: 16,
+                      ),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(30),
+                      ),
+                      elevation: 8,
+                    ),
+                    child: const Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(Icons.format_list_bulleted, size: 24),
+                        SizedBox(width: 8),
+                        Text(
+                          'Plusieurs citations',
                           style: TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
